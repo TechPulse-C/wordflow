@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+source_data/
+data/_edge_profile*/
+data/_shots/
+data/_*.txt
+data/cet4_data.json
+data/sample_words.json

@@ -922,12 +922,40 @@ function formatDue(ts) {
 function levelLabel(w) { if (w.frq > 0 && w.frq <= 1500) return '高频词'; if (w.frq > 0 && w.frq <= 4000) return '核心词'; return '大纲词'; }
 function stageLabel(s) { return s >= MASTER_STAGE ? '已掌握' : s === 0 ? '待巩固' : `学习中 L${s}`; }
 
+let speechVoices = [];
+function refreshSpeechVoices() {
+  try { speechVoices = window.speechSynthesis.getVoices() || []; } catch (e) { speechVoices = []; }
+}
+if ('speechSynthesis' in window) {
+  try {
+    refreshSpeechVoices();
+    window.speechSynthesis.addEventListener('voiceschanged', refreshSpeechVoices);
+  } catch (e) {}
+}
+function pickLocalVoice(lang = 'en-US') {
+  refreshSpeechVoices();
+  const target = (lang || 'en-US').toLowerCase().replace('_', '-');
+  const norm = v => (v.lang || '').toLowerCase().replace('_', '-');
+  const english = speechVoices.filter(v => norm(v).startsWith('en'));
+  // 1) Prefer system voices that work offline (localService === true), exact accent first.
+  const local = english.filter(v => v.localService);
+  const localExact = local.find(v => norm(v) === target);
+  if (localExact) return localExact;
+  const localSameLang = local.find(v => norm(v).startsWith(target.slice(0, 2)));
+  if (localSameLang) return localSameLang;
+  if (local.length) return local[0];
+  // 2) No local English voice installed: fall back to browser default voice.
+  return english.find(v => norm(v) === target) || english[0] || null;
+}
 function speak(text, lang = 'en-US') {
   if (!('speechSynthesis' in window)) { toast('当前浏览器不支持语音朗读'); return; }
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang; u.rate = 0.88; u.pitch = 1;
+    const voice = pickLocalVoice(lang);
+    if (voice) { u.voice = voice; u.lang = voice.lang || lang; }
+    else { u.lang = lang; }
+    u.rate = 0.88; u.pitch = 1;
     window.speechSynthesis.speak(u);
   } catch (e) { toast('语音朗读暂不可用'); }
 }
@@ -1992,7 +2020,7 @@ function settingsHTML() {
           <div class="seg-group">${[['frequency', '高频优先'], ['alpha', '字母顺序'], ['random', '随机顺序']].map(([v, l]) => `<button type="button" class="seg-btn ${s.order === v ? 'active' : ''}" data-action="set-order" data-v="${v}">${l}</button>`).join('')}</div>
         </div>
         <div class="set-row">
-          <div class="set-info"><b>自动朗读新词</b><span>进入新词卡片时自动用系统语音朗读；复习模式在显示答案后朗读。</span></div>
+          <div class="set-info"><b>自动朗读新词</b><span>进入新词卡片时自动用系统本地语音朗读；复习模式在显示答案后朗读。</span></div>
           <button type="button" class="switch ${s.autoSpeak ? 'on' : ''}" data-action="toggle-autospeak" role="switch" aria-checked="${s.autoSpeak ? 'true' : 'false'}" aria-label="自动朗读新词"></button>
         </div>
       </article>
@@ -2031,7 +2059,7 @@ function settingsHTML() {
           <b>词条范围：</b>合并 kajweb/dict 的 ${bookCount} 套考试词书（四级、六级、考研、雅思、托福、专四、专八）与 ECDICT 对应考试标签词汇，去重并清理异常条目后共 <b>${fmtNum(totalWords)}</b> 个词条，按 ${bookCount} 套词库组织；同一单词可属于多套词库，学习进度在所有词库之间共享。<br>
           <b>释义与音标：</b>来自词书与 ECDICT 交叉合并，按词性去重；音标区分美音 / 英音，缺失时回退。<br>
           <b>例句：</b>共 ${fmtNum(totalWords)} 条，优先使用词书例句与真题例句，部分只有短语片段的词条被改写为完整句，少数暂无合适语料的词条使用自动拼写例句兜底。全部例句共 ${fmtNum(cov.tokens || 0)} 个英文词次，其中各级考试词库词汇占 <b>${cov.token_cet_ratio != null ? cov.token_cet_ratio : '—'}%</b>，所有例句中的单词都能点击查看释义。<br>
-          <b>交互：</b>查词、例句朗读、学习进度均在浏览器本地完成，无需联网；字体加载失败时会自动使用系统字体。<br>
+          <b>交互：</b>查词、学习进度均在浏览器本地完成，无需联网；发音优先使用系统本地英文语音（离线可用），系统没有本地英文语音时才回退浏览器默认语音（可能需要联网）；字体加载失败时会自动使用系统字体。<br>
           <b>许可：</b>kajweb/dict（仓库未声明许可证，版权归原作者）、ECDICT（MIT）；参考文档见 <code>docs/references/</code>。
         </p>
         <div class="data-actions">

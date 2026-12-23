@@ -20,6 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Third-party data sources:
-- kajweb/dict (Apache-2.0): https://github.com/kajweb/dict
+Third-party data sources (see docs/references/参考项目与第三方资源.md):
+- kajweb/dict (no license declared in the repository): https://github.com/kajweb/dict
 - ECDICT (MIT): https://github.com/skywind3000/ECDICT

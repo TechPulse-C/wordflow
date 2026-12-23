@@ -6,8 +6,9 @@ Usage:
     python scripts/fetch_sources.py
 
 Sources:
-  - kajweb/dict (Apache-2.0): https://github.com/kajweb/dict
+  - kajweb/dict (no license declared in the repository): https://github.com/kajweb/dict
   - ECDICT (MIT): https://github.com/skywind3000/ECDICT
+Reference docs and license texts: docs/references/
 """
 import sys
 import urllib.request

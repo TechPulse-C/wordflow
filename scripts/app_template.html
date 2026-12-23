@@ -762,7 +762,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
    词境 · WordFlow
    单文件离线背单词应用：四级 / 六级 / 考研 / 雅思 / 托福 / 专四 / 专八
    全例句可点查词 + 间隔复习 + 多词库切换
-   数据来源：kajweb/dict（Apache-2.0）各考试词书、skywind3000/ECDICT（MIT）
+   数据来源：kajweb/dict 各考试词书（仓库未声明许可证）、skywind3000/ECDICT（MIT）
    ============================================================ */
 const DATA = /*__CET4_DATA__*/null;
 
@@ -1516,7 +1516,7 @@ function topbarHTML() {
 }
 function siteFootHTML() {
   const b = activeBook(), cov = b.coverage || {};
-  return `<footer class="site-foot">词库来源：kajweb/dict 考试词书（Apache-2.0）· 释义与词形：skywind3000/ECDICT（MIT）<br>${esc(b.name)}词库 ${fmtNum(b.count)} 词 · 例句共 ${fmtNum(cov.tokens || 0)} 个英文词次，${bookCoverageText(b)} · 学习进度只保存在本机浏览器</footer>`;
+  return `<footer class="site-foot">词库来源：kajweb/dict 考试词书（未附许可证）· 释义与词形：skywind3000/ECDICT（MIT）<br>${esc(b.name)}词库 ${fmtNum(b.count)} 词 · 例句共 ${fmtNum(cov.tokens || 0)} 个英文词次，${bookCoverageText(b)} · 学习进度只保存在本机浏览器</footer>`;
 }
 
 /* ===== 页面：今日学习 ===== */
@@ -2032,7 +2032,7 @@ function settingsHTML() {
           <b>释义与音标：</b>来自词书与 ECDICT 交叉合并，按词性去重；音标区分美音 / 英音，缺失时回退。<br>
           <b>例句：</b>共 ${fmtNum(totalWords)} 条，优先使用词书例句与真题例句，部分只有短语片段的词条被改写为完整句，少数暂无合适语料的词条使用自动拼写例句兜底。全部例句共 ${fmtNum(cov.tokens || 0)} 个英文词次，其中各级考试词库词汇占 <b>${cov.token_cet_ratio != null ? cov.token_cet_ratio : '—'}%</b>，所有例句中的单词都能点击查看释义。<br>
           <b>交互：</b>查词、例句朗读、学习进度均在浏览器本地完成，无需联网；字体加载失败时会自动使用系统字体。<br>
-          <b>许可：</b>kajweb/dict（Apache-2.0）、ECDICT（MIT）。
+          <b>许可：</b>kajweb/dict（仓库未声明许可证，版权归原作者）、ECDICT（MIT）；参考文档见 <code>docs/references/</code>。
         </p>
         <div class="data-actions">
           <button type="button" class="btn btn-soft" data-action="open-guide">${icon('book', 16)} 重新查看新手引导</button>

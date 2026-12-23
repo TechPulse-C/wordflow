@@ -28,7 +28,7 @@
 
 - **词表**：`kajweb/dict` 各考试词书 ∪ `skywind3000/ECDICT` 对应标签（`cet4` / `cet6` / `ky` / `ielts` / `toefl`）合并去重，全局去重后 17,870 词（其中 1,189 词来自 ECDICT 补充）；专四/专八以 kajweb 词书为主。
 - **例句来源**：词典例句 13,858、考试真题/语段例句 405、语段片段 1,407、自动拼写例句 2,176、模板例句 24；缺失 0 条。不选词条时最多从每词 140 条候选句中评分挑选，避免高级词库污染低阶例句。
-- **开源依赖**：kajweb/dict（Apache-2.0）、skywind3000/ECDICT（MIT）；字体走 `miaoda.feishu.cn` 自托管镜像，加载失败自动回退系统字体。
+- **参考项目与许可**：`kajweb/dict`（仓库未声明许可证，README 注明抓取自 X 道背单词）、`skywind3000/ECDICT`（MIT）；字体走 `miaoda.feishu.cn` 自托管镜像，加载失败自动回退系统字体。参考文档与许可证原文见 `docs/references/参考项目与第三方资源.md`。
 
 ## 本地开发与重建
 
